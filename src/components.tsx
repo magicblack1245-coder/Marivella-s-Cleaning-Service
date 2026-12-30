@@ -1,13 +1,15 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { ArrowUpRight, ChevronDown, ChevronRight, Facebook, Menu, Phone, Sparkles, X } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, ChevronRight, Facebook, Menu, Phone, X } from 'lucide-react';
 import { faqs, services } from '@/data';
 
 type HeaderProps = { path: string; navigate: (path: string) => void };
 
+const logoImage = 'https://cdn.builder.io/api/v1/image/assets%2F6d4f28ebde214f6f818467de9af4c5a5%2F0ffb5083fe8b4f90a8d83509343ed321?format=webp&width=800&height=1200';
+
 export function Logo({ compact = false }: { compact?: boolean }) {
   return (
     <div className={`brand-lockup ${compact ? 'brand-lockup--compact' : ''}`}>
-      <div className="brand-mark"><Sparkles size={compact ? 16 : 20} strokeWidth={1.8} /></div>
+      <img className="brand-logo" src={logoImage} alt="Maribella’s Cleaning Service logo" />
       <div>
         <span className="brand-name">Marivella's</span>
         {!compact && <span className="brand-subtitle">Cleaning Service</span>}
@@ -91,7 +93,7 @@ export function Comparison() {
 export function LoadingScreen() {
   const [visible, setVisible] = useState(true);
   useEffect(() => { const timer = window.setTimeout(() => setVisible(false), 950); return () => window.clearTimeout(timer); }, []);
-  return visible ? <div className="loader" aria-label="Loading Marivella's Cleaning Service"><div className="loader-mark"><Sparkles size={34} /></div><div className="loader-wordmark">Marivella's <span>Cleaning Service</span></div><div className="loader-line"><i /></div></div> : null;
+  return visible ? <div className="loader" role="status" aria-label="Loading Marivella's Cleaning Service"><div className="loader-logo-wrap"><img src={logoImage} alt="" /></div><div className="loader-wordmark">Marivella's <span>Cleaning Service</span></div><div className="loader-line"><i /></div></div> : null;
 }
 
 export function ProcessStep({ number, title, description }: { number: string; title: string; description: string }) {
